@@ -752,6 +752,7 @@ function renderTasks() {
   const copy = taskText[appState.language];
   const html = [];
   copy.delay.forEach((task, idx) => {
+    // Immediate is displayed first; only this choice scores one.
     html.push(choiceTask(`delay_immediate_choice_${idx + 1}`, task[0], task[1], task[2], 1));
   });
   copy.risk.forEach((task, idx) => {
@@ -779,14 +780,15 @@ function renderTasks() {
   grid.querySelectorAll("input[type=range]").forEach(bindRangeLabel);
 }
 
-function choiceTask(name, prompt, left, right, defaultValue) {
+function choiceTask(name, prompt, left, right, leftValue) {
+  const rightValue = 1 - leftValue;
   return `
     <div class="task">
       <p>${prompt}</p>
-      <input type="hidden" name="${name}" value="${defaultValue}">
+      <input type="hidden" name="${name}" value="0">
       <div class="choice-buttons">
-        <button type="button" data-value="0" aria-pressed="${defaultValue === 0}" class="${defaultValue === 0 ? "active" : ""}">${left}</button>
-        <button type="button" data-value="1" aria-pressed="${defaultValue === 1}" class="${defaultValue === 1 ? "active" : ""}">${right}</button>
+        <button type="button" data-value="${leftValue}" aria-pressed="${leftValue === 0}" class="${leftValue === 0 ? "active" : ""}">${left}</button>
+        <button type="button" data-value="${rightValue}" aria-pressed="${rightValue === 0}" class="${rightValue === 0 ? "active" : ""}">${right}</button>
       </div>
     </div>`;
 }
@@ -854,9 +856,9 @@ function interpretLocal(scores) {
   const connection = scores.social_connection_score;
   const riskText = risk >= 70 ? "high" : risk >= 50 ? "moderate" : "lower";
   let mechanism = "The profile is mixed and should be interpreted as educational, not diagnostic.";
-  if (loneliness >= 65 && connection < 45) mechanism = "The profile suggests a combination of perceived isolation and weaker social buffering.";
+  if (loneliness >= 65 && connection < 45) mechanism = "Your answers suggest higher loneliness alongside a lower sense of connection.";
   else if (loneliness >= 65) mechanism = "Loneliness is elevated, but some connection resources remain visible.";
-  else if (connection >= 60) mechanism = "Social connection appears to be a protective factor in this profile.";
+  else if (connection >= 60) mechanism = "You reported a relatively strong sense of connection.";
   return `Your composite risk-decision profile is ${riskText}. ${mechanism}`;
 }
 
@@ -914,6 +916,7 @@ async function saveLocalRow(payload, scores, requestId) {
     fingerprint,
     participant_id: `Browser Participant ${rows.length + 1}`,
     source_type: "browser_session",
+    scoring_version: "immediate-v2",
     age: payload.age ?? "",
     population: payload.population ?? "",
     loneliness_score: scores.loneliness_score,
@@ -1454,7 +1457,7 @@ function interpretZh(scores) {
   let detail = "各项指标呈现不同倾向，没有明显的单一模式。";
   if (loneliness >= 65 && connection < 45) detail = "孤独感较强，同时感受到的社交支持较少。";
   else if (loneliness >= 65) detail = "孤独感较强，但仍能感受到一定的社交支持。";
-  else if (connection >= 60) detail = "社交连接感较强，可能有助于缓冲压力。";
+  else if (connection >= 60) detail = "你的回答显示，你感受到的社交连接较强。";
   return `根据本次选择，你的综合风险决策指数处于${level}水平。${detail}结果仅供学习参考，不用于心理诊断。`;
 }
 
@@ -1489,7 +1492,7 @@ function renderReport(scores, scroll = true) {
 }
 
 const browserOnly = () => !deployment.apiBase || deployment.preferStaticApi;
-const attemptKey = 'lrdl.surveyAttempt.v1:' + (browserOnly() ? 'browser' : deployment.apiBase);
+const attemptKey = 'lrdl.surveyAttempt.v2:' + (browserOnly() ? 'browser' : deployment.apiBase);
 let surveyAttempt = null;
 let submitting = false;
 let receiptProtocolReady = false;
