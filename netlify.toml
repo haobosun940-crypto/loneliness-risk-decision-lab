@@ -1,0 +1,60 @@
+[build]
+  command = "python3 scripts/verify_public.py && python3 scripts/build_root_static_site.py"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    Content-Security-Policy = "connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/outputs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[redirects]]
+  from = "/survey"
+  to = "/survey/"
+  status = 301
+
+[[redirects]]
+  from = "/dashboard"
+  to = "/dashboard/"
+  status = 301
+
+[[redirects]]
+  from = "/research"
+  to = "/research/"
+  status = 301
+
+[[redirects]]
+  from = "/evidence"
+  to = "/evidence/"
+  status = 301
+
+[[redirects]]
+  from = "/downloads"
+  to = "/downloads/"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

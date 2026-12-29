@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: loneliness-risk-decision-lab
+    runtime: python
+    plan: free
+    buildCommand: python scripts/verify_public.py && python scripts/build_root_static_site.py
+    startCommand: python -m http.server $PORT --directory dist
+    healthCheckPath: /
+    autoDeploy: false
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+

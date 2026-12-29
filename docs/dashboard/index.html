@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loneliness & Risk Decision Lab | Research OS</title>
+    <meta
+      name="description"
+      content="A psychology and statistics research system for measuring loneliness, social connection, and risk decision patterns."
+    />
+
+
+    <link rel="icon" href="/loneliness-risk-decision-lab/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/loneliness-risk-decision-lab/static/styles.css?v=privacy-5" />
+
+
+  </head>
+  <body>
+    <div id="reviewBanner" hidden data-i18n="reviewBanner"></div>
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><img src="/loneliness-risk-decision-lab/assets/lrdl_logo_mark.svg" alt="LRDL logo" /></span>
+        <div>
+          <strong>Loneliness & Risk Decision Lab</strong>
+          <small data-i18n="subtitle">Quantifying social connection, reward timing, conflict response, and risk preference</small>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="/loneliness-risk-decision-lab/" data-route-link="home" data-i18n="navHome">Home</a>
+        <a href="/loneliness-risk-decision-lab/survey/" data-route-link="survey" data-i18n="navQuestionnaire">Survey</a>
+        <a href="/loneliness-risk-decision-lab/dashboard/" data-route-link="dashboard" data-i18n="navDashboard">Dashboard</a>
+        <a href="/loneliness-risk-decision-lab/research/" data-route-link="research" data-i18n="navResearch">Research</a>
+        <a href="/loneliness-risk-decision-lab/evidence/" data-route-link="evidence" data-i18n="navEvidence">Evidence</a>
+        <a href="/loneliness-risk-decision-lab/downloads/" data-route-link="downloads" data-i18n="navDownloads">Downloads</a>
+      </nav>
+      <a class="top-start-button" href="/loneliness-risk-decision-lab/survey/" data-start-test><i data-lucide="play"></i><span data-i18n="startTestShort">Start Test</span></a>
+      <button id="languageToggle" class="icon-button" type="button" aria-label="Toggle language">
+        <i data-lucide="languages"></i><span>中文</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero-grid page-section" id="dashboard" data-pages="home">
+        <img class="hero-backdrop" src="/loneliness-risk-decision-lab/assets/hero_decision_lens.png" alt="" />
+        <div class="hero-copy">
+          <div class="hero-status">
+            <span class="pulse-dot"></span>
+            <span data-i18n="liveSystem">Interactive study</span>
+            <span data-i18n="methodTag">Psychology + statistics</span>
+          </div>
+          <div class="ip-brand-strip" aria-label="Project intellectual property mark">
+            <img src="/loneliness-risk-decision-lab/assets/lrdl_logo_mark.svg" alt="LRDL mark" />
+            <div>
+              <span>LRDL Connection Lens</span>
+              <strong>LRDL Research Team</strong>
+            </div>
+          </div>
+          <p class="eyebrow" data-i18n="eyebrow">Behavioral decision science research system</p>
+          <h1 data-i18n="headline">Loneliness, social connection and risk</h1>
+          <p class="lead" data-i18n="lead">
+            How do loneliness and social connection relate to choosing immediate rewards, spending impulsively and taking risks?
+          </p>
+          <p class="hero-promise" data-i18n="heroPromise">
+            Take a 3-minute behavioral test and receive a risk-decision profile based on loneliness, social connection, and reward preference.
+          </p>
+          <div class="research-rail" aria-label="Study route">
+            <span><i data-lucide="timer"></i> 3 min test</span>
+            <span><i data-lucide="mouse-pointer-click"></i> Survey + choices</span>
+            <span><i data-lucide="gauge"></i> Instant profile</span>
+            <span><i data-lucide="shield-check"></i> Research use only</span>
+          </div>
+          <div class="news-strip" aria-label="Research context">
+            <a href="https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf" target="_blank" rel="noreferrer">
+              <span>Public health</span><strong>Social connection is now treated as a population-level concern.</strong>
+            </a>
+            <a href="https://www.who.int/groups/commission-on-social-connection" target="_blank" rel="noreferrer">
+              <span>Global lens</span><strong>WHO frames social connection as a cross-country wellbeing issue.</strong>
+            </a>
+            <a href="https://www.cdc.gov/yrbs/" target="_blank" rel="noreferrer">
+              <span>Youth data</span><strong>CDC youth surveys provide a benchmark for adolescent risk context.</strong>
+            </a>
+          </div>
+          <div class="hypothesis-panel">
+            <div>
+              <span data-i18n="hypothesisLabel">Primary hypothesis</span>
+              <strong data-i18n="hypothesisText">Higher loneliness predicts a higher Risk Decision Index, while social connection buffers the pattern.</strong>
+            </div>
+            <i data-lucide="brain-circuit"></i>
+          </div>
+          <div class="formula-strip" aria-label="Research boundary">
+            <span>Social psychology</span>
+            <span>Ages 16-24</span>
+            <span>Loneliness</span>
+            <span>Risk Decision Index</span>
+            <span>Digital peer networks</span>
+          </div>
+          <div class="hero-actions">
+            <a class="primary-action large-start" href="/loneliness-risk-decision-lab/survey/" data-start-test><i data-lucide="clipboard-check"></i><span data-i18n="startTest">Start the decision test</span></a>
+            <a class="secondary-action" href="/loneliness-risk-decision-lab/api/export.csv"><i data-lucide="download"></i><span data-i18n="exportCsv">Export synthetic CSV</span></a>
+          </div>
+        </div>
+        <div class="dashboard-panel lab-cockpit">
+          <div class="cockpit-header">
+            <div>
+              <span class="panel-kicker" data-i18n="cockpitKicker">Quant cockpit</span>
+              <h2 data-i18n="cockpitTitle">From social signals to risk estimates</h2>
+            </div>
+            <div class="model-badge">OLS + ANOVA</div>
+          </div>
+          <div class="signal-stage" aria-label="Animated social signal network">
+            <canvas id="signalCanvas"></canvas>
+          </div>
+          <div class="signal-legend" aria-label="Signal legend">
+            <span><b>L</b> Loneliness</span>
+            <span><b>S</b> Stress</span>
+            <span><b>R</b> Risk decision</span>
+            <span><b>C</b> Connection</span>
+            <span><b>I</b> Impulsivity</span>
+          </div>
+          <div class="signal-readouts" aria-label="Model coefficient readouts">
+            <div class="signal-card signal-card-a">
+              <span>Loneliness z</span>
+              <strong id="heroLonelinessBeta">-</strong>
+            </div>
+            <div class="signal-card signal-card-b">
+              <span>Connection z</span>
+              <strong id="heroConnectionBeta">-</strong>
+            </div>
+          </div>
+          <div class="metric-row" id="metricRow">
+            <div class="metric">
+              <span data-i18n="metricSample">Synthetic pilot n</span>
+              <strong id="sampleN">-</strong>
+            </div>
+            <div class="metric">
+              <span data-i18n="metricLive">Saved in this browser</span>
+              <strong id="liveN">-</strong>
+            </div>
+            <div class="metric">
+              <span data-i18n="metricAlpha">Loneliness alpha</span>
+              <strong id="alphaLonely">-</strong>
+            </div>
+          </div>
+          <details class="stat-peek" data-chart-details>
+            <summary><span data-i18n="openStatistics">Open statistics</span><i data-lucide="plus"></i></summary>
+            <canvas id="groupChart" height="210" aria-label="Risk index by loneliness group"></canvas>
+          </details>
+        </div>
+      </section>
+
+      <section class="study-overview page-section" data-pages="home research">
+        <div class="section-heading compact">
+          <p class="eyebrow">About this study</p>
+          <h2>A research-oriented behavioral assessment, not a clinical diagnosis.</h2>
+          <p>
+            The project measures late adolescents and emerging adults in digital peer contexts. It combines self-report loneliness and connection items with short decision tasks, then converts the responses into standardized indicators for scoring, visualization, and regression analysis.
+          </p>
+        </div>
+        <div class="overview-grid">
+          <article>
+            <i data-lucide="search-check"></i>
+            <span>Research question</span>
+            <strong>Does loneliness change how people choose risk?</strong>
+            <p>Primary focus: loneliness and social connection as predictors of immediate rewards, impulsive spending, high-risk choices, and conflict-defense responses.</p>
+          </article>
+          <article>
+            <i data-lucide="clipboard-list"></i>
+            <span>Measurement</span>
+            <strong>Survey items + behavioral choice tasks</strong>
+            <p>The test uses Likert batteries, social-signal inputs, delay choices, spending scenarios, risky options, and conflict-response sliders.</p>
+          </article>
+          <article>
+            <i data-lucide="shield-alert"></i>
+            <span>Boundary</span>
+            <strong>Educational research tool only</strong>
+            <p>Scores estimate a decision-profile index for research and class presentation. They are not mental-health diagnosis or clinical advice.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="launch-console page-section" data-pages="home research dashboard">
+        <div class="console-head">
+          <p class="eyebrow">Operational research OS</p>
+          <h2>One public interface connects participation, scoring, evidence, and exportable research assets.</h2>
+        </div>
+        <div class="console-grid">
+          <a class="launch-card" href="/loneliness-risk-decision-lab/survey/">
+            <i data-lucide="clipboard-check"></i>
+            <span>01</span>
+            <strong>Take the behavioral test</strong>
+            <p>Open a focused survey route with social-signal questions and decision scenarios.</p>
+          </a>
+          <a class="launch-card" href="/loneliness-risk-decision-lab/dashboard/">
+            <i data-lucide="gauge"></i>
+            <span>02</span>
+            <strong>Generate personal scores</strong>
+            <p>Receive standardized loneliness, connection, reward, spending, risk, and conflict indicators.</p>
+          </a>
+          <a class="launch-card" href="/loneliness-risk-decision-lab/research/">
+            <i data-lucide="sigma"></i>
+            <span>03</span>
+            <strong>Analyze group-level data</strong>
+            <p>Use reliability checks, OLS, ANOVA, decision types, and chart panels for interpretation.</p>
+          </a>
+          <a class="launch-card" href="/loneliness-risk-decision-lab/downloads/">
+            <i data-lucide="folder-down"></i>
+            <span>04</span>
+            <strong>Export research package</strong>
+            <p>Download the paper, reports, video and synthetic pilot CSV.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="how-it-works page-section" data-pages="home research">
+        <div class="section-heading compact">
+          <p class="eyebrow">How it works</p>
+          <h2>Start with participation, end with interpretable research outputs.</h2>
+        </div>
+        <div class="work-grid">
+          <article><span>01</span><strong>Answer a short survey</strong><p>Social contact, digital behavior, loneliness, and connection are measured with numeric inputs and Likert items.</p></article>
+          <article><span>02</span><strong>Complete decision scenarios</strong><p>Delay choices, spending choices, risky options, and conflict responses turn abstract psychology into behavioral data.</p></article>
+          <article><span>03</span><strong>Receive standardized scores</strong><p>The site returns 0-100 indicators and a decision-profile type that can be viewed immediately.</p></article>
+          <article><span>04</span><strong>Export or analyze data</strong><p>The CSV contains synthetic pilot data only. Saved profiles stay in this browser.</p></article>
+        </div>
+      </section>
+
+      <section class="research-pulse page-section" data-pages="home research">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="pulseEyebrow">Research pulse</p>
+          <h2 data-i18n="pulseTitle">Why this topic belongs at the intersection of psychology and statistics.</h2>
+        </div>
+        <div class="pulse-grid">
+          <article>
+            <span>01</span>
+            <h3>Psychological mechanism</h3>
+            <p>Perceived isolation can amplify social-threat monitoring and short-horizon emotion regulation.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Behavioral measurement</h3>
+            <p>Delay choices, spending items, risky options, and conflict scenarios turn the construct into data.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Statistical test</h3>
+            <p>Regression and ANOVA estimate whether the loneliness-risk gradient survives controls.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="band page-section" data-pages="home research">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="pipelineEyebrow">End-to-end research workflow</p>
+          <h2 data-i18n="pipelineTitle">Four agents turn a psychology question into a statistical system.</h2>
+        </div>
+        <div class="workflow-preview" aria-label="Visible research workflow">
+          <div><i data-lucide="clipboard-pen-line"></i><strong>Survey Agent</strong><span>scores responses in your browser</span></div>
+          <div><i data-lucide="calculator"></i><strong>Scoring Agent</strong><span>converts answers into standardized indicators</span></div>
+          <div><i data-lucide="chart-spline"></i><strong>Analysis Agent</strong><span>runs OLS, ANOVA, and reliability checks</span></div>
+          <div><i data-lucide="file-output"></i><strong>Report Agent</strong><span>generates downloadable research materials</span></div>
+        </div>
+        <details class="research-disclosure">
+          <summary><span data-i18n="openWorkflow">View workflow details</span><i data-lucide="plus"></i></summary>
+          <div class="agent-grid">
+            <article>
+              <span class="agent-index">01</span>
+              <i data-lucide="database"></i>
+              <h3 data-i18n="agent1">Data Intake Agent</h3>
+              <p data-i18n="agent1Text">Compares synthetic pilot data with published benchmarks.</p>
+            </article>
+            <article>
+              <span class="agent-index">02</span>
+              <i data-lucide="activity"></i>
+              <h3 data-i18n="agent2">Scoring Agent</h3>
+              <p data-i18n="agent2Text">Converts questionnaire items and choices into 0-100 psychological and behavioral indices.</p>
+            </article>
+            <article>
+              <span class="agent-index">03</span>
+              <i data-lucide="line-chart"></i>
+              <h3 data-i18n="agent3">Modeling Agent</h3>
+              <p data-i18n="agent3Text">Runs reliability, correlation, OLS, logistic tendency, and ANOVA summaries.</p>
+            </article>
+            <article>
+              <span class="agent-index">04</span>
+              <i data-lucide="file-text"></i>
+              <h3 data-i18n="agent4">Report Agent</h3>
+              <p data-i18n="agent4Text">Feeds the dashboard, participant report, PDF paper, workbook, slide deck, and video script.</p>
+            </article>
+          </div>
+          <div class="method-timeline" aria-label="Research pipeline timeline">
+            <div><span>01</span><strong>Question boundary</strong><small>field + population + predictor + outcome + context</small></div>
+            <div><span>02</span><strong>Measurement</strong><small>custom items + behavioral tasks</small></div>
+            <div><span>03</span><strong>Modeling</strong><small>alpha + correlation + OLS + logit + ANOVA</small></div>
+            <div><span>04</span><strong>Public study</strong><small>website + QR + browser scoring</small></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="analysis-layout page-section" data-pages="home research dashboard">
+        <div class="chart-column">
+          <div class="section-heading compact">
+            <p class="eyebrow" data-i18n="resultEyebrow">Model outputs</p>
+            <h2 data-i18n="resultTitle">The synthetic pilot shows a positive loneliness-risk gradient.</h2>
+          </div>
+          <div class="model-interpretation">
+            <span>Interpretation</span>
+            <p>In the synthetic pilot, higher loneliness scores are associated with higher risk scores. Social connection shows the opposite pattern. The models and CSV exclude all browser saves.</p>
+          </div>
+          <details class="research-disclosure chart-disclosure" data-chart-details>
+            <summary><span data-i18n="openCharts">View model charts</span><i data-lucide="plus"></i></summary>
+            <div class="chart-stack">
+              <div class="chart-card">
+                <canvas id="coefChart" height="230"></canvas>
+              </div>
+              <div class="chart-card">
+                <canvas id="typeChart" height="230"></canvas>
+              </div>
+            </div>
+          </details>
+        </div>
+        <aside class="model-table-wrap">
+          <h3 data-i18n="modelTable">OLS model table</h3>
+          <p class="model-note" data-i18n="modelNote">Standardized predictors estimate the composite Risk Decision Index.</p>
+          <table id="modelTableEl">
+            <thead>
+              <tr><th>Term</th><th>Estimate</th><th>p</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="model-readout">
+            <div><span>ANOVA F</span><strong id="anovaF">-</strong></div>
+            <div><span>Eta squared</span><strong id="etaSquared">-</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="questionnaire test-portal is-collapsed page-section page-lead" id="questionnaire" data-pages="survey">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="testEyebrow">Interactive questionnaire</p>
+          <h2 data-i18n="testTitle">Complete the risk-decision test and generate a profile.</h2>
+          <p data-i18n="testNote">
+            Your answers are scored in this browser. Saving keeps a local copy only. The research team receives no responses.
+          </p>
+        </div>
+        <form id="surveyForm">
+          <fieldset>
+            <legend data-i18n="sectionSignals">Social signals</legend>
+            <div class="form-grid">
+              <label>Age<input name="age" type="number" min="12" max="80" value="18" /></label>
+              <label>Population
+                <select name="population">
+                  <option>High school student</option>
+                  <option>Undergraduate student</option>
+                  <option>Early career adult</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>Platform opens per day<input name="platform_sessions_per_day" type="number" min="0" max="80" value="10" /></label>
+              <label>Messages sent per day<input name="messages_sent_per_day" type="number" min="0" max="200" value="18" /></label>
+              <label>In-person conversations per week<input name="in_person_conversations_per_week" type="number" min="0" max="80" value="8" /></label>
+              <label>Shared meals or social events per week<input name="shared_meals_or_social_events_per_week" type="number" min="0" max="30" value="3" /></label>
+              <label>Group activities per month<input name="group_activities_per_month" type="number" min="0" max="30" value="2" /></label>
+              <label>Trusted contacts<input name="trusted_contacts_count" type="number" min="0" max="20" value="2" /></label>
+              <label>Stress 0-100<input name="self_reported_stress_0_100" type="range" min="0" max="100" value="55" /><span class="range-value">55</span></label>
+              <label>Sleep hours<input name="sleep_hours" type="number" step="0.1" min="0" max="14" value="7.0" /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="sectionLoneliness">Loneliness and connection battery</legend>
+            <div class="likert-grid" id="likertGrid"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="sectionChoices">Choice tasks</legend>
+            <div class="task-grid" id="choiceTasks"></div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="primary-action" type="submit"><i data-lucide="save"></i><span data-i18n="submitSave">Save in this browser</span></button>
+            <button class="secondary-action" type="button" id="scoreOnly"><i data-lucide="gauge"></i><span data-i18n="scoreOnly">Score without saving</span></button>
+          </div>
+          <fieldset id="reviewPanel" hidden>
+            <legend data-i18n="reviewTitle">Local research rehearsal</legend>
+            <label><input type="checkbox" id="reviewConsent" autocomplete="off">
+              <span data-i18n="reviewConsent">I agree to send fictional answers and scores to the local test database.</span>
+            </label>
+            <button class="primary-action" type="button" id="sendReview" disabled data-i18n="sendReview">Submit fictional response</button>
+          </fieldset>
+        </form>
+
+        <div class="report-output" id="reportOutput" hidden>
+          <div>
+            <p class="eyebrow" data-i18n="profileEyebrow">Personal profile</p>
+            <h3 id="profileType">-</h3>
+            <p id="profileInterpretation"></p>
+          </div>
+          <div class="score-bars" id="scoreBars"></div>
+        </div>
+      </section>
+
+      <section class="data-lab page-section page-lead" id="data" data-pages="dashboard">
+        <div class="section-heading compact">
+          <p class="eyebrow" data-i18n="dataEyebrow">Pilot data</p>
+          <h2 data-i18n="dataTitle">Simulated profiles and decision scores</h2>
+        </div>
+        <div class="data-grid">
+          <div class="share-panel">
+            <div class="qr-shell">
+              <div id="surveyQrCode" aria-label="Questionnaire QR code"></div>
+            </div>
+            <div class="share-copy">
+              <span data-i18n="shareTitle">Share-ready questionnaire</span>
+              <p data-i18n="shareText">The QR code and link are generated from the current website address.</p>
+              <a id="surveyPublicLink" href="/loneliness-risk-decision-lab/survey/">/survey</a>
+              <button class="secondary-action" type="button" id="copySurveyLink"><i data-lucide="copy"></i><span data-i18n="copyLink">Copy link</span></button>
+            </div>
+          </div>
+          <div class="table-shell">
+            <table id="responsePreview">
+              <thead>
+                <tr>
+                  <th>Simulation ID</th><th>Source</th><th>Age</th><th>Loneliness</th><th>Connection</th><th>Risk Index</th><th>Type</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="evidence page-section page-lead" id="evidence" data-pages="evidence research">
+        <div class="section-heading compact">
+          <p class="eyebrow" data-i18n="evidenceEyebrow">Evidence base</p>
+          <h2 data-i18n="evidenceTitle">Every construct is tied to a measurement or mechanism source.</h2>
+        </div>
+        <div class="source-list" id="sourceList"></div>
+      </section>
+
+      <section class="downloads page-section page-lead" id="downloads" data-pages="downloads home">
+        <div class="section-heading compact">
+          <p class="eyebrow">Research package</p>
+          <h2>Download the paper, Word report, deck, workbook, video, and data exports.</h2>
+          <p>The Netlify site scores answers in your browser. The CSV contains only synthetic pilot data. Central collection would require a separate backend.</p>
+        </div>
+        <div class="download-groups">
+          <div class="download-group">
+            <div class="download-group-head">
+              <span>For participants</span>
+              <p>Personal scores stay in this browser. The CSV contains simulated data.</p>
+            </div>
+            <div class="download-grid compact-grid">
+              <a class="download-card" href="/loneliness-risk-decision-lab/survey/">
+                <i data-lucide="user-round-check"></i>
+                <span>Profile</span>
+                <strong>Generate personal risk-decision profile</strong>
+                <small>Web result · instant</small>
+              </a>
+              <a class="download-card" href="/loneliness-risk-decision-lab/api/export.csv">
+                <i data-lucide="database"></i>
+                <span>Synthetic CSV</span>
+                <strong>Download synthetic pilot data</strong>
+                <small>CSV · 420 simulated records</small>
+              </a>
+            </div>
+          </div>
+          <div class="download-group">
+            <div class="download-group-head">
+              <span>For researchers / instructors</span>
+              <p>Academic materials for explaining the design, data pipeline, models, and presentation logic.</p>
+            </div>
+            <div class="download-grid">
+              <a class="download-card" href="/loneliness-risk-decision-lab/outputs/loneliness_risk_research_paper.pdf">
+                <i data-lucide="file-text"></i>
+                <span>Paper PDF</span>
+                <strong>Full academic research paper</strong>
+                <small>PDF · 685 KB</small>
+              </a>
+              <a class="download-card" href="/loneliness-risk-decision-lab/outputs/loneliness_risk_research_report.docx">
+                <i data-lucide="file-type"></i>
+                <span>Word report</span>
+                <strong>Editable DOCX research report</strong>
+                <small>DOCX · 541 KB</small>
+              </a>
+              <a class="download-card" href="/loneliness-risk-decision-lab/outputs/loneliness_risk_research_deck.pptx">
+                <i data-lucide="presentation"></i>
+                <span>Slide deck</span>
+                <strong>Presentation-ready PPTX</strong>
+                <small>PPTX · 144 KB</small>
+              </a>
+              <a class="download-card" href="/loneliness-risk-decision-lab/outputs/loneliness_risk_research_workbook.xlsx">
+                <i data-lucide="sheet"></i>
+                <span>Workbook</span>
+                <strong>Data tables and analysis sheets</strong>
+                <small>XLSX · 248 KB</small>
+              </a>
+              <a class="download-card" href="/loneliness-risk-decision-lab/outputs/loneliness_risk_intro_video.mp4">
+                <i data-lucide="film"></i>
+                <span>Intro video</span>
+                <strong>Study design video · Backend shown is optional</strong>
+                <small>MP4 · 3.9 MB</small>
+              </a>
+              <a class="download-card" href="/loneliness-risk-decision-lab/outputs/loneliness_risk_research_package.zip">
+                <i data-lucide="package"></i>
+                <span>Full package</span>
+                <strong>All final deliverables</strong>
+                <small>ZIP · 5.3 MB</small>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-contact page-section" id="faq" data-pages="contact home">
+        <div class="section-heading compact">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions people usually ask before taking the test.</h2>
+        </div>
+        <div class="faq-layout">
+          <div class="faq-list">
+            <details>
+              <summary>Is this a psychological diagnosis?<span>+</span></summary>
+              <p>No. The website is an educational research instrument. It estimates a decision-profile index and should not be used as clinical or mental-health diagnosis.</p>
+            </details>
+            <details>
+              <summary>How long does the test take?<span>+</span></summary>
+              <p>Most participants can finish in about three minutes. The survey combines short social-signal questions, loneliness and connection items, and brief decision scenarios.</p>
+            </details>
+            <details>
+              <summary>Is my response anonymous?<span>+</span></summary>
+              <p>Saved profiles stay in this browser. Clearing site data removes them. The team cannot retrieve them.</p>
+            </details>
+            <details>
+              <summary>Can I retake the test?<span>+</span></summary>
+              <p>Yes. Choose “Score without saving” to see your profile without keeping a copy.</p>
+            </details>
+            <details>
+              <summary>What population is the study designed for?<span>+</span></summary>
+              <p>The primary target group is late adolescents and emerging adults, especially students and young adults in digitally mediated school or college communities.</p>
+            </details>
+            <details>
+              <summary>Why does the study measure social media behavior?<span>+</span></summary>
+              <p>Platform opens, messages, in-person contact, and trusted contacts are quantitative indicators of social exposure and connection. They help connect psychology constructs to observable behavior.</p>
+            </details>
+            <details>
+              <summary>What does the Risk Decision Index mean?<span>+</span></summary>
+              <p>It is a 0-100 composite of immediate-reward preference, impulsive spending, high-risk choices, and conflict-defense responses. Higher values indicate a stronger short-term or risk-oriented decision pattern.</p>
+            </details>
+            <details>
+              <summary>Does the CSV include my answers?<span>+</span></summary>
+              <p>No. Only synthetic pilot rows appear in the CSV and statistical models.</p>
+            </details>
+            <details>
+              <summary>Can this be used for a school research presentation?<span>+</span></summary>
+              <p>Yes. The site, PDF, workbook, and slides are designed to explain the full chain: research question, measurement, data collection, regression, ANOVA, visualization, and interpretation.</p>
+            </details>
+          </div>
+          <aside class="contact-card" id="contact">
+            <img class="contact-logo" src="/loneliness-risk-decision-lab/assets/lrdl_logo_stamp.png" alt="LRDL intellectual property mark" />
+            <p class="eyebrow">LRDL</p>
+            <h3 data-i18n="privacyTitle">Data &amp; privacy</h3>
+            <p class="contact-meta" data-i18n="privacyInfo">Only simulated profiles appear in the tables and downloads. No survey answers are collected centrally.</p>
+            <p class="contact-meta" data-i18n="privacyDevice">On a shared device, choose Score without saving. Anyone with access to this browser can access its saved data.</p>
+            <a href="/loneliness-risk-decision-lab/research/" data-i18n="privacyLink">Research methods</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-brand"><img src="/loneliness-risk-decision-lab/assets/lrdl_logo_mark.svg" alt="" />Loneliness & Risk Decision Lab</span>
+      <span data-i18n="footer">Synthetic pilot results · Browser-only saves · No central collection</span>
+    </footer>
+
+    <script>
+      if (location.protocol === "file:") {
+        document.write('<script src="/loneliness-risk-decision-lab/static/preview-data.js"><\/script>');
+      }
+    </script>
+    <script src="/loneliness-risk-decision-lab/page-config.js"></script><script>window.LRDL_SNAPSHOT={"/api/summary":{"seeded_stats":{"n":420,"generated_at":"2026-07-01T12:59:08.681330+00:00","cronbach_alpha":{"loneliness_custom_7_item":0.911,"social_connection_custom_6_item":0.892},"ols":[{"term":"Intercept","estimate":48.0724,"std_error":0.5871,"t_stat":81.8825,"p_approx":0.0,"ci_low":46.9217,"ci_high":49.2231},{"term":"loneliness_z","estimate":9.8147,"std_error":0.785,"t_stat":12.5024,"p_approx":0.0,"ci_low":8.2761,"ci_high":11.3534},{"term":"social_connection_z","estimate":-5.1317,"std_error":0.6279,"t_stat":-8.1729,"p_approx":0.0,"ci_low":-6.3623,"ci_high":-3.901},{"term":"stress_z","estimate":4.9362,"std_error":0.6722,"t_stat":7.3429,"p_approx":0.0,"ci_low":3.6186,"ci_high":6.2538},{"term":"age_z","estimate":0.9789,"std_error":0.5089,"t_stat":1.9235,"p_approx":0.0544,"ci_low":-0.0186,"ci_high":1.9763},{"term":"platform_sessions_z","estimate":1.067,"std_error":0.5908,"t_stat":1.806,"p_approx":0.0709,"ci_low":-0.091,"ci_high":2.225},{"term":"sleep_z","estimate":0.1521,"std_error":0.6457,"t_stat":0.2356,"p_approx":0.8138,"ci_low":-1.1135,"ci_high":1.4177},{"term":"loneliness_x_connection","estimate":0.0525,"std_error":0.5297,"t_stat":0.099,"p_approx":0.9211,"ci_low":-0.9858,"ci_high":1.0907}],"logit":[{"term":"Intercept","logit_estimate":-2.5311,"odds_ratio":0.0796,"std_error":0.2918,"z_stat":-8.6735,"p_approx":0.0},{"term":"loneliness_z","logit_estimate":1.6296,"odds_ratio":5.1019,"std_error":0.3488,"z_stat":4.6715,"p_approx":0.0},{"term":"social_connection_z","logit_estimate":-0.9977,"odds_ratio":0.3687,"std_error":0.306,"z_stat":-3.2605,"p_approx":0.0011},{"term":"stress_z","logit_estimate":1.1296,"odds_ratio":3.0945,"std_error":0.2339,"z_stat":4.8305,"p_approx":0.0},{"term":"age_z","logit_estimate":0.1269,"odds_ratio":1.1353,"std_error":0.1616,"z_stat":0.7853,"p_approx":0.4323},{"term":"platform_sessions_z","logit_estimate":0.2414,"odds_ratio":1.273,"std_error":0.1863,"z_stat":1.2958,"p_approx":0.1951},{"term":"sleep_z","logit_estimate":0.1602,"odds_ratio":1.1737,"std_error":0.2116,"z_stat":0.7571,"p_approx":0.449},{"term":"loneliness_x_connection","logit_estimate":0.2346,"odds_ratio":1.2644,"std_error":0.3393,"z_stat":0.6914,"p_approx":0.4893}],"anova":{"outcome":"risk_decision_index","group":"loneliness_group","F":258.5921,"df_between":2,"df_within":417,"eta_squared":0.5536,"p_permutation":0.0007},"correlation_matrix":{"loneliness_score":{"loneliness_score":1.0,"social_connection_score":-0.567,"immediate_reward_bias":0.653,"impulsive_spending_score":0.646,"high_risk_choice_score":0.514,"conflict_defense_score":0.71,"risk_decision_index":0.802,"platform_sessions_per_day":0.475,"messages_sent_per_day":-0.376,"in_person_conversations_per_week":-0.518},"social_connection_score":{"loneliness_score":-0.567,"social_connection_score":1.0,"immediate_reward_bias":-0.526,"impulsive_spending_score":-0.503,"high_risk_choice_score":-0.403,"conflict_defense_score":-0.623,"risk_decision_index":-0.647,"platform_sessions_per_day":-0.388,"messages_sent_per_day":0.559,"in_person_conversations_per_week":0.578},"immediate_reward_bias":{"loneliness_score":0.653,"social_connection_score":-0.526,"immediate_reward_bias":1.0,"impulsive_spending_score":0.461,"high_risk_choice_score":0.417,"conflict_defense_score":0.543,"risk_decision_index":0.844,"platform_sessions_per_day":0.388,"messages_sent_per_day":-0.38,"in_person_conversations_per_week":-0.495},"impulsive_spending_score":{"loneliness_score":0.646,"social_connection_score":-0.503,"immediate_reward_bias":0.461,"impulsive_spending_score":1.0,"high_risk_choice_score":0.423,"conflict_defense_score":0.543,"risk_decision_index":0.762,"platform_sessions_per_day":0.339,"messages_sent_per_day":-0.32,"in_person_conversations_per_week":-0.398},"high_risk_choice_score":{"loneliness_score":0.514,"social_connection_score":-0.403,"immediate_reward_bias":0.417,"impulsive_spending_score":0.423,"high_risk_choice_score":1.0,"conflict_defense_score":0.457,"risk_decision_index":0.722,"platform_sessions_per_day":0.317,"messages_sent_per_day":-0.241,"in_person_conversations_per_week":-0.389},"conflict_defense_score":{"loneliness_score":0.71,"social_connection_score":-0.623,"immediate_reward_bias":0.543,"impulsive_spending_score":0.543,"high_risk_choice_score":0.457,"conflict_defense_score":1.0,"risk_decision_index":0.757,"platform_sessions_per_day":0.405,"messages_sent_per_day":-0.426,"in_person_conversations_per_week":-0.459},"risk_decision_index":{"loneliness_score":0.802,"social_connection_score":-0.647,"immediate_reward_bias":0.844,"impulsive_spending_score":0.762,"high_risk_choice_score":0.722,"conflict_defense_score":0.757,"risk_decision_index":1.0,"platform_sessions_per_day":0.462,"messages_sent_per_day":-0.434,"in_person_conversations_per_week":-0.563},"platform_sessions_per_day":{"loneliness_score":0.475,"social_connection_score":-0.388,"immediate_reward_bias":0.388,"impulsive_spending_score":0.339,"high_risk_choice_score":0.317,"conflict_defense_score":0.405,"risk_decision_index":0.462,"platform_sessions_per_day":1.0,"messages_sent_per_day":-0.194,"in_person_conversations_per_week":-0.278},"messages_sent_per_day":{"loneliness_score":-0.376,"social_connection_score":0.559,"immediate_reward_bias":-0.38,"impulsive_spending_score":-0.32,"high_risk_choice_score":-0.241,"conflict_defense_score":-0.426,"risk_decision_index":-0.434,"platform_sessions_per_day":-0.194,"messages_sent_per_day":1.0,"in_person_conversations_per_week":0.394},"in_person_conversations_per_week":{"loneliness_score":-0.518,"social_connection_score":0.578,"immediate_reward_bias":-0.495,"impulsive_spending_score":-0.398,"high_risk_choice_score":-0.389,"conflict_defense_score":-0.459,"risk_decision_index":-0.563,"platform_sessions_per_day":-0.278,"messages_sent_per_day":0.394,"in_person_conversations_per_week":1.0}},"group_summary":[{"loneliness_group":"Low loneliness","n":150,"loneliness_score":29.88,"social_connection_score":72.95,"immediate_reward_bias":21.45,"impulsive_spending_score":40.07,"high_risk_choice_score":27.2,"conflict_defense_score":35.83,"risk_decision_index":29.69},{"loneliness_group":"Moderate loneliness","n":145,"loneliness_score":60.96,"social_connection_score":55.12,"immediate_reward_bias":46.9,"impulsive_spending_score":59.55,"high_risk_choice_score":42.34,"conflict_defense_score":62.1,"risk_decision_index":51.2},{"loneliness_group":"High loneliness","n":125,"loneliness_score":85.63,"social_connection_score":40.73,"immediate_reward_bias":61.86,"impulsive_spending_score":75.04,"high_risk_choice_score":57.6,"conflict_defense_score":77.16,"risk_decision_index":66.39}],"decision_type_counts":[{"decision_type":"Balanced decision-maker","n":115},{"decision_type":"Social-buffered deliberator","n":114},{"decision_type":"Conflict-defensive responder","n":111},{"decision_type":"Reward-sensitive accelerator","n":46},{"decision_type":"Risk-seeking chooser","n":34}],"public_benchmarks":[{"benchmark":"US public-health advisory frames loneliness and isolation as a population-level health concern.","value":"Context note","source_id":"surgeon_general_2023","url":"https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf"},{"benchmark":"Cross-national social connection indicators vary substantially by country and age group.","value":"Context note","source_id":"owid_social_connections","url":"https://ourworldindata.org/social-connections-and-loneliness"},{"benchmark":"YRBSS provides repeated adolescent risk-behavior context for study framing.","value":"Context note","source_id":"cdc_yrbs","url":"https://www.cdc.gov/yrbs/"}]},"source_counts":{"synthetic_pilot":420,"live_submission":0,"public_benchmark":3},"live_summary":null},"/api/config":{"questionnaire":{"study_title":"Loneliness, Social Connection, and Risk Decisions","research_question":"Among late adolescents and emerging adults in digitally mediated school and college communities, how does loneliness predict immediate-reward preference, impulsive spending, risky choice, and conflict-response style, and does social connectedness buffer the association?","topic_formula":{"broad_field":"Social psychology and behavioral decision science","specific_population":"Late adolescents and emerging adults aged 16-24","specific_variable":"Loneliness and perceived social connectedness","specific_outcome":"Risk Decision Index from delay, spending, risk, and conflict tasks","specific_context":"Digitally mediated peer networks in school and college settings"},"constructs":["Loneliness Index (custom 7-item short battery, 0-100)","Social Connection Index (custom 6-item behavioral/perceived support battery, 0-100)","Immediate Reward Bias (6 binary delay-choice tasks, 0-100)","Impulsive Spending Score (5 Likert items, 0-100)","High-Risk Choice Score (5 binary choice tasks, 0-100)","Conflict Defense Score (5 conflict-response scenarios, 0-100)","Risk Decision Index = .35*Reward + .25*Spending + .25*Risk + .15*Conflict"],"hypotheses":["H1: Higher loneliness will predict a higher Risk Decision Index.","H2: Social connectedness will negatively predict the Risk Decision Index and partially buffer loneliness.","H3: The loneliness association will be strongest for immediate reward and impulsive spending.","H4: Higher loneliness will be associated with more defensive conflict choices, especially withdrawal or reactive replies."],"disclosure":"The seeded dataset is synthetic pilot data generated for demonstration. Netlify saves only in the current browser. The CSV contains synthetic records only."},"sources":[{"id":"russell_1996_ucla","type":"scale_foundation","citation":"Russell, D. W. (1996). UCLA Loneliness Scale (Version 3): Reliability, validity, and factor structure. Journal of Personality Assessment, 66(1), 20-40.","url":"https://doi.org/10.1207/s15327752jpa6601_2","used_for":"Loneliness measurement precedent and reliability expectations."},{"id":"hughes_2004_tils","type":"scale_foundation","citation":"Hughes, M. E., Waite, L. J., Hawkley, L. C., & Cacioppo, J. T. (2004). A short scale for measuring loneliness in large surveys. Research on Aging, 26(6), 655-672.","url":"https://doi.org/10.1177/0164027504268574","used_for":"Short-form loneliness survey design logic."},{"id":"hawkley_cacioppo_2010","type":"theory","citation":"Hawkley, L. C., & Cacioppo, J. T. (2010). Loneliness matters: A theoretical and empirical review of consequences and mechanisms. Annals of Behavioral Medicine, 40(2), 218-227.","url":"https://doi.org/10.1007/s12160-010-9210-8","used_for":"Mechanism model linking perceived isolation with attention, affect, and behavior."},{"id":"cacioppo_hawkley_2009","type":"theory","citation":"Cacioppo, J. T., & Hawkley, L. C. (2009). Perceived social isolation and cognition. Trends in Cognitive Sciences, 13(10), 447-454.","url":"https://doi.org/10.1016/j.tics.2009.06.005","used_for":"Social threat monitoring and cognition mechanism."},{"id":"lee_2001_connectedness","type":"scale_foundation","citation":"Lee, R. M., Draper, M., & Lee, S. (2001). Social connectedness, dysfunctional interpersonal behaviors, and psychological distress: Testing a mediator model. Journal of Counseling Psychology, 48(3), 310-318.","url":"https://doi.org/10.1037/0022-0167.48.3.310","used_for":"Social connectedness construct and buffering logic."},{"id":"blais_weber_2006_dospert","type":"scale_foundation","citation":"Blais, A. R., & Weber, E. U. (2006). A Domain-Specific Risk-Taking (DOSPERT) scale for adult populations. Judgment and Decision Making, 1(1), 33-47.","url":"https://doi.org/10.1017/S1930297500000334","used_for":"Risk-taking task design by domain."},{"id":"kirby_1999_delay","type":"behavioral_task","citation":"Kirby, K. N., Petry, N. M., & Bickel, W. K. (1999). Heroin addicts have higher discount rates for delayed rewards than non-drug-using controls. Journal of Experimental Psychology: General, 128(1), 78-87.","url":"https://doi.org/10.1037/0096-3445.128.1.78","used_for":"Monetary choice task precedent for delay discounting."},{"id":"rook_fisher_1995_impulse","type":"scale_foundation","citation":"Rook, D. W., & Fisher, R. J. (1995). Normative influences on impulsive buying behavior. Journal of Consumer Research, 22(3), 305-313.","url":"https://doi.org/10.1086/209452","used_for":"Impulsive consumption construct."},{"id":"duclos_2013_social_exclusion_risk","type":"mechanism","citation":"Duclos, R., Wan, E. W., & Jiang, Y. (2013). Show me the honey! Effects of social exclusion on financial risk-taking. Journal of Consumer Research, 40(1), 122-135.","url":"https://doi.org/10.1086/668900","used_for":"Social exclusion and risky financial decision mechanism."},{"id":"mead_2011_social_exclusion_spending","type":"mechanism","citation":"Mead, N. L., Baumeister, R. F., Stillman, T. F., Rawn, C. D., & Vohs, K. D. (2011). Social exclusion causes people to spend and consume strategically in the service of affiliation. Journal of Consumer Research, 37(5), 902-919.","url":"https://doi.org/10.1086/656667","used_for":"Affiliation-seeking consumption after exclusion."},{"id":"surgeon_general_2023","type":"public_context","citation":"Office of the U.S. Surgeon General. (2023). Our Epidemic of Loneliness and Isolation: The U.S. Surgeon General's Advisory on the Healing Effects of Social Connection and Community.","url":"https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf","used_for":"Public-health context for social connection."},{"id":"owid_social_connections","type":"public_context","citation":"Our World in Data. Social Connections and Loneliness.","url":"https://ourworldindata.org/social-connections-and-loneliness","used_for":"Public context and cross-national social connection background."},{"id":"cdc_yrbs","type":"public_context","citation":"Centers for Disease Control and Prevention. Youth Risk Behavior Surveillance System (YRBSS).","url":"https://www.cdc.gov/yrbs/","used_for":"Adolescent risk-behavior survey context."}]},"/api/responses":{"synthetic":[{"participant_id":"Sim-03407","source_type":"synthetic_pilot","age":"19","gender":"Female","student_status":"Gap year","region":"Withheld","loneliness_score":"53.6","social_connection_score":"29.2","immediate_reward_bias":"50.0","impulsive_spending_score":"75.0","high_risk_choice_score":"40.0","conflict_defense_score":"55.0","risk_decision_index":"54.5","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-11326","source_type":"synthetic_pilot","age":"23","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"82.1","social_connection_score":"8.3","immediate_reward_bias":"66.7","impulsive_spending_score":"80.0","high_risk_choice_score":"40.0","conflict_defense_score":"100.0","risk_decision_index":"68.3","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-19245","source_type":"synthetic_pilot","age":"20","gender":"Female","student_status":"Gap year","region":"Withheld","loneliness_score":"25.0","social_connection_score":"95.8","immediate_reward_bias":"16.7","impulsive_spending_score":"60.0","high_risk_choice_score":"20.0","conflict_defense_score":"35.0","risk_decision_index":"31.1","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-27164","source_type":"synthetic_pilot","age":"17","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"21.4","social_connection_score":"95.8","immediate_reward_bias":"0.0","impulsive_spending_score":"30.0","high_risk_choice_score":"20.0","conflict_defense_score":"30.0","risk_decision_index":"17.0","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-35083","source_type":"synthetic_pilot","age":"19","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"50.0","social_connection_score":"83.3","immediate_reward_bias":"50.0","impulsive_spending_score":"70.0","high_risk_choice_score":"60.0","conflict_defense_score":"40.0","risk_decision_index":"56.0","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-43002","source_type":"synthetic_pilot","age":"16","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"78.6","social_connection_score":"29.2","immediate_reward_bias":"66.7","impulsive_spending_score":"80.0","high_risk_choice_score":"80.0","conflict_defense_score":"100.0","risk_decision_index":"78.3","decision_type":"Risk-seeking chooser"},{"participant_id":"Sim-50921","source_type":"synthetic_pilot","age":"21","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"96.4","social_connection_score":"41.7","immediate_reward_bias":"83.3","impulsive_spending_score":"85.0","high_risk_choice_score":"60.0","conflict_defense_score":"95.0","risk_decision_index":"79.7","decision_type":"Reward-sensitive accelerator"},{"participant_id":"Sim-58840","source_type":"synthetic_pilot","age":"16","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"0.0","social_connection_score":"91.7","immediate_reward_bias":"33.3","impulsive_spending_score":"5.0","high_risk_choice_score":"60.0","conflict_defense_score":"0.0","risk_decision_index":"27.9","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-66759","source_type":"synthetic_pilot","age":"21","gender":"Nonbinary/Other","student_status":"Gap year","region":"Withheld","loneliness_score":"89.3","social_connection_score":"41.7","immediate_reward_bias":"16.7","impulsive_spending_score":"75.0","high_risk_choice_score":"40.0","conflict_defense_score":"75.0","risk_decision_index":"45.8","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-74678","source_type":"synthetic_pilot","age":"20","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"78.6","social_connection_score":"37.5","immediate_reward_bias":"66.7","impulsive_spending_score":"65.0","high_risk_choice_score":"40.0","conflict_defense_score":"90.0","risk_decision_index":"63.1","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-82597","source_type":"synthetic_pilot","age":"21","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"7.1","social_connection_score":"87.5","immediate_reward_bias":"0.0","impulsive_spending_score":"5.0","high_risk_choice_score":"20.0","conflict_defense_score":"45.0","risk_decision_index":"13.0","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-90516","source_type":"synthetic_pilot","age":"21","gender":"Female","student_status":"Gap year","region":"Withheld","loneliness_score":"28.6","social_connection_score":"79.2","immediate_reward_bias":"16.7","impulsive_spending_score":"45.0","high_risk_choice_score":"20.0","conflict_defense_score":"10.0","risk_decision_index":"23.6","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-98435","source_type":"synthetic_pilot","age":"23","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"57.1","social_connection_score":"41.7","immediate_reward_bias":"66.7","impulsive_spending_score":"85.0","high_risk_choice_score":"100.0","conflict_defense_score":"40.0","risk_decision_index":"75.6","decision_type":"Risk-seeking chooser"},{"participant_id":"Sim-06351","source_type":"synthetic_pilot","age":"23","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"60.7","social_connection_score":"66.7","immediate_reward_bias":"66.7","impulsive_spending_score":"55.0","high_risk_choice_score":"60.0","conflict_defense_score":"50.0","risk_decision_index":"59.6","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-14270","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"32.1","social_connection_score":"20.8","immediate_reward_bias":"33.3","impulsive_spending_score":"35.0","high_risk_choice_score":"60.0","conflict_defense_score":"80.0","risk_decision_index":"47.4","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-22189","source_type":"synthetic_pilot","age":"20","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"67.9","social_connection_score":"95.8","immediate_reward_bias":"50.0","impulsive_spending_score":"55.0","high_risk_choice_score":"40.0","conflict_defense_score":"60.0","risk_decision_index":"50.2","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-30108","source_type":"synthetic_pilot","age":"21","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"42.9","social_connection_score":"79.2","immediate_reward_bias":"33.3","impulsive_spending_score":"40.0","high_risk_choice_score":"20.0","conflict_defense_score":"30.0","risk_decision_index":"31.2","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-38027","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"Gap year","region":"Withheld","loneliness_score":"75.0","social_connection_score":"54.2","immediate_reward_bias":"83.3","impulsive_spending_score":"95.0","high_risk_choice_score":"20.0","conflict_defense_score":"70.0","risk_decision_index":"68.4","decision_type":"Reward-sensitive accelerator"},{"participant_id":"Sim-45946","source_type":"synthetic_pilot","age":"19","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"75.0","social_connection_score":"70.8","immediate_reward_bias":"16.7","impulsive_spending_score":"50.0","high_risk_choice_score":"40.0","conflict_defense_score":"55.0","risk_decision_index":"36.6","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-53865","source_type":"synthetic_pilot","age":"24","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"10.7","social_connection_score":"91.7","immediate_reward_bias":"0.0","impulsive_spending_score":"0.0","high_risk_choice_score":"20.0","conflict_defense_score":"35.0","risk_decision_index":"10.2","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-61784","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"60.7","social_connection_score":"66.7","immediate_reward_bias":"33.3","impulsive_spending_score":"55.0","high_risk_choice_score":"60.0","conflict_defense_score":"40.0","risk_decision_index":"46.4","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-69703","source_type":"synthetic_pilot","age":"21","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"85.7","social_connection_score":"29.2","immediate_reward_bias":"66.7","impulsive_spending_score":"85.0","high_risk_choice_score":"40.0","conflict_defense_score":"80.0","risk_decision_index":"66.6","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-77622","source_type":"synthetic_pilot","age":"17","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"78.6","social_connection_score":"20.8","immediate_reward_bias":"66.7","impulsive_spending_score":"100.0","high_risk_choice_score":"40.0","conflict_defense_score":"100.0","risk_decision_index":"73.3","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-85541","source_type":"synthetic_pilot","age":"17","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"53.6","social_connection_score":"66.7","immediate_reward_bias":"33.3","impulsive_spending_score":"30.0","high_risk_choice_score":"20.0","conflict_defense_score":"20.0","risk_decision_index":"27.2","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-93460","source_type":"synthetic_pilot","age":"21","gender":"Nonbinary/Other","student_status":"Undergraduate","region":"Withheld","loneliness_score":"10.7","social_connection_score":"83.3","immediate_reward_bias":"16.7","impulsive_spending_score":"25.0","high_risk_choice_score":"40.0","conflict_defense_score":"20.0","risk_decision_index":"25.1","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-01376","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"64.3","social_connection_score":"62.5","immediate_reward_bias":"50.0","impulsive_spending_score":"75.0","high_risk_choice_score":"80.0","conflict_defense_score":"75.0","risk_decision_index":"67.5","decision_type":"Risk-seeking chooser"},{"participant_id":"Sim-09295","source_type":"synthetic_pilot","age":"20","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"67.9","social_connection_score":"83.3","immediate_reward_bias":"83.3","impulsive_spending_score":"100.0","high_risk_choice_score":"20.0","conflict_defense_score":"80.0","risk_decision_index":"71.2","decision_type":"Reward-sensitive accelerator"},{"participant_id":"Sim-17214","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"35.7","social_connection_score":"66.7","immediate_reward_bias":"33.3","impulsive_spending_score":"50.0","high_risk_choice_score":"40.0","conflict_defense_score":"55.0","risk_decision_index":"42.4","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-25133","source_type":"synthetic_pilot","age":"18","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"96.4","social_connection_score":"12.5","immediate_reward_bias":"83.3","impulsive_spending_score":"60.0","high_risk_choice_score":"80.0","conflict_defense_score":"85.0","risk_decision_index":"76.9","decision_type":"Reward-sensitive accelerator"},{"participant_id":"Sim-33052","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"17.9","social_connection_score":"100.0","immediate_reward_bias":"16.7","impulsive_spending_score":"40.0","high_risk_choice_score":"0.0","conflict_defense_score":"0.0","risk_decision_index":"15.8","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-40971","source_type":"synthetic_pilot","age":"21","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"89.3","social_connection_score":"16.7","immediate_reward_bias":"83.3","impulsive_spending_score":"85.0","high_risk_choice_score":"60.0","conflict_defense_score":"75.0","risk_decision_index":"76.7","decision_type":"Reward-sensitive accelerator"},{"participant_id":"Sim-48890","source_type":"synthetic_pilot","age":"17","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"60.7","social_connection_score":"41.7","immediate_reward_bias":"50.0","impulsive_spending_score":"60.0","high_risk_choice_score":"20.0","conflict_defense_score":"85.0","risk_decision_index":"50.2","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-56809","source_type":"synthetic_pilot","age":"23","gender":"Male","student_status":"Gap year","region":"Withheld","loneliness_score":"82.1","social_connection_score":"58.3","immediate_reward_bias":"33.3","impulsive_spending_score":"95.0","high_risk_choice_score":"80.0","conflict_defense_score":"50.0","risk_decision_index":"62.9","decision_type":"Risk-seeking chooser"},{"participant_id":"Sim-64728","source_type":"synthetic_pilot","age":"19","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"78.6","social_connection_score":"8.3","immediate_reward_bias":"83.3","impulsive_spending_score":"65.0","high_risk_choice_score":"80.0","conflict_defense_score":"60.0","risk_decision_index":"74.4","decision_type":"Reward-sensitive accelerator"},{"participant_id":"Sim-72647","source_type":"synthetic_pilot","age":"18","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"60.7","social_connection_score":"62.5","immediate_reward_bias":"16.7","impulsive_spending_score":"50.0","high_risk_choice_score":"60.0","conflict_defense_score":"85.0","risk_decision_index":"46.1","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-80566","source_type":"synthetic_pilot","age":"17","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"67.9","social_connection_score":"33.3","immediate_reward_bias":"50.0","impulsive_spending_score":"100.0","high_risk_choice_score":"20.0","conflict_defense_score":"70.0","risk_decision_index":"58.0","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-88485","source_type":"synthetic_pilot","age":"16","gender":"Male","student_status":"Early career","region":"Withheld","loneliness_score":"39.3","social_connection_score":"83.3","immediate_reward_bias":"50.0","impulsive_spending_score":"30.0","high_risk_choice_score":"20.0","conflict_defense_score":"65.0","risk_decision_index":"39.8","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-96404","source_type":"synthetic_pilot","age":"16","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"21.4","social_connection_score":"83.3","immediate_reward_bias":"0.0","impulsive_spending_score":"25.0","high_risk_choice_score":"0.0","conflict_defense_score":"20.0","risk_decision_index":"9.2","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-04320","source_type":"synthetic_pilot","age":"17","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"35.7","social_connection_score":"66.7","immediate_reward_bias":"0.0","impulsive_spending_score":"55.0","high_risk_choice_score":"20.0","conflict_defense_score":"5.0","risk_decision_index":"19.5","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-12239","source_type":"synthetic_pilot","age":"20","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"35.7","social_connection_score":"58.3","immediate_reward_bias":"0.0","impulsive_spending_score":"80.0","high_risk_choice_score":"40.0","conflict_defense_score":"55.0","risk_decision_index":"38.2","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-20158","source_type":"synthetic_pilot","age":"16","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"35.7","social_connection_score":"75.0","immediate_reward_bias":"16.7","impulsive_spending_score":"50.0","high_risk_choice_score":"0.0","conflict_defense_score":"25.0","risk_decision_index":"22.1","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-28077","source_type":"synthetic_pilot","age":"19","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"85.7","social_connection_score":"66.7","immediate_reward_bias":"33.3","impulsive_spending_score":"80.0","high_risk_choice_score":"60.0","conflict_defense_score":"60.0","risk_decision_index":"55.7","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-35996","source_type":"synthetic_pilot","age":"23","gender":"Female","student_status":"Early career","region":"Withheld","loneliness_score":"50.0","social_connection_score":"91.7","immediate_reward_bias":"33.3","impulsive_spending_score":"35.0","high_risk_choice_score":"40.0","conflict_defense_score":"55.0","risk_decision_index":"38.7","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-43915","source_type":"synthetic_pilot","age":"21","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"21.4","social_connection_score":"95.8","immediate_reward_bias":"33.3","impulsive_spending_score":"65.0","high_risk_choice_score":"0.0","conflict_defense_score":"10.0","risk_decision_index":"29.4","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-51834","source_type":"synthetic_pilot","age":"17","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"57.1","social_connection_score":"83.3","immediate_reward_bias":"33.3","impulsive_spending_score":"50.0","high_risk_choice_score":"0.0","conflict_defense_score":"45.0","risk_decision_index":"30.9","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-59753","source_type":"synthetic_pilot","age":"20","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"32.1","social_connection_score":"83.3","immediate_reward_bias":"50.0","impulsive_spending_score":"70.0","high_risk_choice_score":"40.0","conflict_defense_score":"35.0","risk_decision_index":"50.2","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-67672","source_type":"synthetic_pilot","age":"21","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"100.0","social_connection_score":"25.0","immediate_reward_bias":"83.3","impulsive_spending_score":"100.0","high_risk_choice_score":"40.0","conflict_defense_score":"90.0","risk_decision_index":"77.7","decision_type":"Reward-sensitive accelerator"},{"participant_id":"Sim-75591","source_type":"synthetic_pilot","age":"19","gender":"Male","student_status":"Early career","region":"Withheld","loneliness_score":"28.6","social_connection_score":"75.0","immediate_reward_bias":"16.7","impulsive_spending_score":"25.0","high_risk_choice_score":"40.0","conflict_defense_score":"10.0","risk_decision_index":"23.6","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-83510","source_type":"synthetic_pilot","age":"19","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"42.9","social_connection_score":"79.2","immediate_reward_bias":"33.3","impulsive_spending_score":"80.0","high_risk_choice_score":"40.0","conflict_defense_score":"15.0","risk_decision_index":"43.9","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-91429","source_type":"synthetic_pilot","age":"20","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"100.0","social_connection_score":"16.7","immediate_reward_bias":"50.0","impulsive_spending_score":"100.0","high_risk_choice_score":"60.0","conflict_defense_score":"100.0","risk_decision_index":"72.5","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-99348","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"53.6","social_connection_score":"37.5","immediate_reward_bias":"33.3","impulsive_spending_score":"85.0","high_risk_choice_score":"60.0","conflict_defense_score":"55.0","risk_decision_index":"56.2","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-07264","source_type":"synthetic_pilot","age":"16","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"67.9","social_connection_score":"37.5","immediate_reward_bias":"33.3","impulsive_spending_score":"70.0","high_risk_choice_score":"20.0","conflict_defense_score":"35.0","risk_decision_index":"39.4","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-15183","source_type":"synthetic_pilot","age":"18","gender":"Female","student_status":"Early career","region":"Withheld","loneliness_score":"96.4","social_connection_score":"0.0","immediate_reward_bias":"100.0","impulsive_spending_score":"95.0","high_risk_choice_score":"60.0","conflict_defense_score":"100.0","risk_decision_index":"88.8","decision_type":"Reward-sensitive accelerator"},{"participant_id":"Sim-23102","source_type":"synthetic_pilot","age":"20","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"42.9","social_connection_score":"58.3","immediate_reward_bias":"33.3","impulsive_spending_score":"40.0","high_risk_choice_score":"80.0","conflict_defense_score":"70.0","risk_decision_index":"52.2","decision_type":"Risk-seeking chooser"},{"participant_id":"Sim-31021","source_type":"synthetic_pilot","age":"16","gender":"Male","student_status":"Gap year","region":"Withheld","loneliness_score":"57.1","social_connection_score":"37.5","immediate_reward_bias":"66.7","impulsive_spending_score":"25.0","high_risk_choice_score":"100.0","conflict_defense_score":"70.0","risk_decision_index":"65.1","decision_type":"Risk-seeking chooser"},{"participant_id":"Sim-38940","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"32.1","social_connection_score":"50.0","immediate_reward_bias":"16.7","impulsive_spending_score":"90.0","high_risk_choice_score":"40.0","conflict_defense_score":"60.0","risk_decision_index":"47.3","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-46859","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"Undergraduate","region":"Withheld","loneliness_score":"89.3","social_connection_score":"12.5","immediate_reward_bias":"50.0","impulsive_spending_score":"65.0","high_risk_choice_score":"40.0","conflict_defense_score":"85.0","risk_decision_index":"56.5","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-54778","source_type":"synthetic_pilot","age":"22","gender":"Male","student_status":"Early career","region":"Withheld","loneliness_score":"28.6","social_connection_score":"100.0","immediate_reward_bias":"0.0","impulsive_spending_score":"40.0","high_risk_choice_score":"0.0","conflict_defense_score":"40.0","risk_decision_index":"16.0","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-62697","source_type":"synthetic_pilot","age":"18","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"85.7","social_connection_score":"29.2","immediate_reward_bias":"83.3","impulsive_spending_score":"40.0","high_risk_choice_score":"40.0","conflict_defense_score":"70.0","risk_decision_index":"59.7","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-70616","source_type":"synthetic_pilot","age":"18","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"60.7","social_connection_score":"79.2","immediate_reward_bias":"50.0","impulsive_spending_score":"85.0","high_risk_choice_score":"40.0","conflict_defense_score":"70.0","risk_decision_index":"59.2","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-78535","source_type":"synthetic_pilot","age":"18","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"42.9","social_connection_score":"41.7","immediate_reward_bias":"33.3","impulsive_spending_score":"55.0","high_risk_choice_score":"60.0","conflict_defense_score":"60.0","risk_decision_index":"49.4","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-86454","source_type":"synthetic_pilot","age":"18","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"7.1","social_connection_score":"87.5","immediate_reward_bias":"16.7","impulsive_spending_score":"40.0","high_risk_choice_score":"20.0","conflict_defense_score":"35.0","risk_decision_index":"26.1","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-94373","source_type":"synthetic_pilot","age":"24","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"46.4","social_connection_score":"45.8","immediate_reward_bias":"16.7","impulsive_spending_score":"45.0","high_risk_choice_score":"40.0","conflict_defense_score":"55.0","risk_decision_index":"35.3","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-02289","source_type":"synthetic_pilot","age":"23","gender":"Female","student_status":"Early career","region":"Withheld","loneliness_score":"17.9","social_connection_score":"100.0","immediate_reward_bias":"16.7","impulsive_spending_score":"10.0","high_risk_choice_score":"0.0","conflict_defense_score":"5.0","risk_decision_index":"9.1","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-10208","source_type":"synthetic_pilot","age":"24","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"60.7","social_connection_score":"58.3","immediate_reward_bias":"83.3","impulsive_spending_score":"85.0","high_risk_choice_score":"60.0","conflict_defense_score":"65.0","risk_decision_index":"75.2","decision_type":"Reward-sensitive accelerator"},{"participant_id":"Sim-18127","source_type":"synthetic_pilot","age":"22","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"46.4","social_connection_score":"41.7","immediate_reward_bias":"50.0","impulsive_spending_score":"30.0","high_risk_choice_score":"0.0","conflict_defense_score":"40.0","risk_decision_index":"31.0","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-26046","source_type":"synthetic_pilot","age":"17","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"46.4","social_connection_score":"66.7","immediate_reward_bias":"33.3","impulsive_spending_score":"80.0","high_risk_choice_score":"40.0","conflict_defense_score":"30.0","risk_decision_index":"46.2","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-33965","source_type":"synthetic_pilot","age":"23","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"42.9","social_connection_score":"62.5","immediate_reward_bias":"33.3","impulsive_spending_score":"65.0","high_risk_choice_score":"40.0","conflict_defense_score":"35.0","risk_decision_index":"43.2","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-41884","source_type":"synthetic_pilot","age":"19","gender":"Prefer not to say","student_status":"Gap year","region":"Withheld","loneliness_score":"78.6","social_connection_score":"75.0","immediate_reward_bias":"33.3","impulsive_spending_score":"70.0","high_risk_choice_score":"20.0","conflict_defense_score":"45.0","risk_decision_index":"40.9","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-49803","source_type":"synthetic_pilot","age":"24","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"35.7","social_connection_score":"83.3","immediate_reward_bias":"50.0","impulsive_spending_score":"60.0","high_risk_choice_score":"40.0","conflict_defense_score":"50.0","risk_decision_index":"50.0","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-57722","source_type":"synthetic_pilot","age":"19","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"10.7","social_connection_score":"62.5","immediate_reward_bias":"33.3","impulsive_spending_score":"55.0","high_risk_choice_score":"0.0","conflict_defense_score":"10.0","risk_decision_index":"26.9","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-65641","source_type":"synthetic_pilot","age":"21","gender":"Male","student_status":"Early career","region":"Withheld","loneliness_score":"32.1","social_connection_score":"54.2","immediate_reward_bias":"66.7","impulsive_spending_score":"25.0","high_risk_choice_score":"0.0","conflict_defense_score":"25.0","risk_decision_index":"33.3","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-73560","source_type":"synthetic_pilot","age":"20","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"64.3","social_connection_score":"50.0","immediate_reward_bias":"33.3","impulsive_spending_score":"45.0","high_risk_choice_score":"60.0","conflict_defense_score":"40.0","risk_decision_index":"43.9","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-81479","source_type":"synthetic_pilot","age":"20","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"50.0","social_connection_score":"66.7","immediate_reward_bias":"16.7","impulsive_spending_score":"25.0","high_risk_choice_score":"20.0","conflict_defense_score":"30.0","risk_decision_index":"21.6","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-89398","source_type":"synthetic_pilot","age":"18","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"60.7","social_connection_score":"62.5","immediate_reward_bias":"66.7","impulsive_spending_score":"65.0","high_risk_choice_score":"40.0","conflict_defense_score":"25.0","risk_decision_index":"53.3","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-97317","source_type":"synthetic_pilot","age":"16","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"82.1","social_connection_score":"79.2","immediate_reward_bias":"33.3","impulsive_spending_score":"55.0","high_risk_choice_score":"20.0","conflict_defense_score":"70.0","risk_decision_index":"40.9","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-05233","source_type":"synthetic_pilot","age":"19","gender":"Male","student_status":"High school","region":"Withheld","loneliness_score":"60.7","social_connection_score":"41.7","immediate_reward_bias":"33.3","impulsive_spending_score":"35.0","high_risk_choice_score":"20.0","conflict_defense_score":"55.0","risk_decision_index":"33.7","decision_type":"Balanced decision-maker"},{"participant_id":"Sim-13152","source_type":"synthetic_pilot","age":"18","gender":"Female","student_status":"High school","region":"Withheld","loneliness_score":"50.0","social_connection_score":"62.5","immediate_reward_bias":"50.0","impulsive_spending_score":"70.0","high_risk_choice_score":"40.0","conflict_defense_score":"80.0","risk_decision_index":"57.0","decision_type":"Conflict-defensive responder"},{"participant_id":"Sim-21071","source_type":"synthetic_pilot","age":"22","gender":"Female","student_status":"Undergraduate","region":"Withheld","loneliness_score":"53.6","social_connection_score":"79.2","immediate_reward_bias":"0.0","impulsive_spending_score":"20.0","high_risk_choice_score":"80.0","conflict_defense_score":"40.0","risk_decision_index":"31.0","decision_type":"Social-buffered deliberator"},{"participant_id":"Sim-28990","source_type":"synthetic_pilot","age":"20","gender":"Nonbinary/Other","student_status":"High school","region":"Withheld","loneliness_score":"96.4","social_connection_score":"45.8","immediate_reward_bias":"83.3","impulsive_spending_score":"85.0","high_risk_choice_score":"60.0","conflict_defense_score":"60.0","risk_decision_index":"74.4","decision_type":"Reward-sensitive accelerator"}],"live":[]}};</script>
+    <script src="/loneliness-risk-decision-lab/static/qrcode.min.js"></script>
+    <script src="/loneliness-risk-decision-lab/static/icons.js"></script>
+    <script src="/loneliness-risk-decision-lab/static/app.js?v=privacy-5"></script>
+  </body>
+</html>
